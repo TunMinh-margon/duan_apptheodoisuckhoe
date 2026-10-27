@@ -1,0 +1,89 @@
+{
+  "name": "heart_disease_lifestyle_v1",
+  "description": "Ước tính tổng tác động của thói quen sinh hoạt, dùng cho mô phỏng \"nếu… thì…\"; không dùng để sàng lọc",
+  "trained_on": "BRFSS 2015 (CDC), 283,002 người trưởng thành ở Mỹ, không dùng trọng số khảo sát",
+  "trained_date": "2026-10-27",
+  "features": [
+    "age_10",
+    "male",
+    "underweight",
+    "bmi_over25_5",
+    "smoke_former",
+    "smoke_current",
+    "inactive",
+    "no_fruit_daily",
+    "no_veg_daily"
+  ],
+  "feature_definitions": {
+    "age_10": {
+      "label": "Tuổi, mỗi 10 năm",
+      "from_clean_table": "age / 10"
+    },
+    "male": {
+      "label": "Nam giới (so với nữ)",
+      "from_clean_table": "sex_male"
+    },
+    "underweight": {
+      "label": "Thiếu cân, BMI < 18,5 (so với 18,5–25)",
+      "from_clean_table": "CAST(bmi < 18.5 AS INT)"
+    },
+    "bmi_over25_5": {
+      "label": "Mỗi 5 kg/m² BMI vượt quá 25",
+      "from_clean_table": "GREATEST(bmi - 25, 0) / 5"
+    },
+    "smoke_former": {
+      "label": "Đã bỏ thuốc (so với chưa từng hút)",
+      "from_clean_table": "CAST(smoking_status = 'former' AS INT)"
+    },
+    "smoke_current": {
+      "label": "Đang hút thuốc (so với chưa từng hút)",
+      "from_clean_table": "CAST(smoking_status = 'current' AS INT)"
+    },
+    "inactive": {
+      "label": "Không tập thể dục",
+      "from_clean_table": "1 - physically_active"
+    },
+    "no_fruit_daily": {
+      "label": "Không ăn trái cây mỗi ngày",
+      "from_clean_table": "1 - fruit_daily"
+    },
+    "no_veg_daily": {
+      "label": "Không ăn rau mỗi ngày",
+      "from_clean_table": "1 - veg_daily"
+    }
+  },
+  "modifiable": [
+    "underweight",
+    "bmi_over25_5",
+    "smoke_former",
+    "smoke_current",
+    "inactive",
+    "no_fruit_daily",
+    "no_veg_daily"
+  ],
+  "intercept": -7.367245874110034,
+  "coefficients": {
+    "age_10": 0.6722915492184494,
+    "male": 0.6071129102645783,
+    "underweight": 0.136369326299288,
+    "bmi_over25_5": 0.1796773701006085,
+    "smoke_former": 0.45956588219072614,
+    "smoke_current": 0.732623289597654,
+    "inactive": 0.3410957378359167,
+    "no_fruit_daily": 0.06868977555150053,
+    "no_veg_daily": 0.11530919483316003
+  },
+  "screening_threshold": 0.081,
+  "test_metrics": {
+    "roc_auc": 0.7791750322826447,
+    "pr_auc": 0.2302010347478424,
+    "prevalence": 0.08879122754618765,
+    "screening_recall": 0.802498798654493,
+    "screening_precision": 0.17034442895515284
+  },
+  "limitations": [
+    "Dữ liệu cắt ngang: ước tính khả năng đang/đã mắc, không phải nguy cơ mắc trong tương lai",
+    "Hệ số phản ánh tương quan, không phải nhân quả",
+    "Huấn luyện trên dân số Mỹ; cần thận trọng khi áp dụng cho người Việt Nam"
+  ]
+}

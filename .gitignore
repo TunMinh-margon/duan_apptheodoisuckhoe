@@ -1,0 +1,28 @@
+# Môi trường
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.env
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Dữ liệu: tải lại bằng script, không đưa lên git
+data/**/*
+!data/**/
+!data/**/.gitkeep
+
+# Báo cáo cũ có mã sinh viên và thông tin cá nhân
+docs/reference/
+
+# PipelineModel của Spark (sinh lại bằng scripts/train_logistic.py; app chỉ cần file JSON)
+models/spark_*/
+
+# Codebook của CDC (tải lại được, nặng 7 MB)
+docs/brfss/*.pdf

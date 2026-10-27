@@ -1,0 +1,141 @@
+{
+  "name": "heart_disease_logistic_v1",
+  "description": "Ước tính khả năng từng được chẩn đoán bệnh mạch vành hoặc nhồi máu cơ tim, dùng để sàng lọc",
+  "trained_on": "BRFSS 2015 (CDC), 263,168 người trưởng thành ở Mỹ, không dùng trọng số khảo sát",
+  "trained_date": "2026-10-27",
+  "features": [
+    "age_10",
+    "male",
+    "bmi_5",
+    "smoke_former",
+    "smoke_current",
+    "heavy_drinker",
+    "inactive",
+    "no_fruit_daily",
+    "no_veg_daily",
+    "high_bp",
+    "high_chol",
+    "stroke",
+    "prediabetes",
+    "diabetes_yes",
+    "kidney_disease",
+    "general_health",
+    "phys_days_10",
+    "ment_days_10",
+    "diff_walk"
+  ],
+  "feature_definitions": {
+    "age_10": {
+      "label": "Tuổi, mỗi 10 năm",
+      "from_clean_table": "age / 10"
+    },
+    "male": {
+      "label": "Nam giới (so với nữ)",
+      "from_clean_table": "sex_male"
+    },
+    "bmi_5": {
+      "label": "BMI, mỗi 5 kg/m²",
+      "from_clean_table": "bmi / 5"
+    },
+    "smoke_former": {
+      "label": "Đã bỏ thuốc (so với chưa từng hút)",
+      "from_clean_table": "CAST(smoking_status = 'former' AS INT)"
+    },
+    "smoke_current": {
+      "label": "Đang hút thuốc (so với chưa từng hút)",
+      "from_clean_table": "CAST(smoking_status = 'current' AS INT)"
+    },
+    "heavy_drinker": {
+      "label": "Uống nhiều rượu bia",
+      "from_clean_table": "heavy_drinker"
+    },
+    "inactive": {
+      "label": "Không tập thể dục",
+      "from_clean_table": "1 - physically_active"
+    },
+    "no_fruit_daily": {
+      "label": "Không ăn trái cây mỗi ngày",
+      "from_clean_table": "1 - fruit_daily"
+    },
+    "no_veg_daily": {
+      "label": "Không ăn rau mỗi ngày",
+      "from_clean_table": "1 - veg_daily"
+    },
+    "high_bp": {
+      "label": "Huyết áp cao",
+      "from_clean_table": "high_bp"
+    },
+    "high_chol": {
+      "label": "Mỡ máu cao",
+      "from_clean_table": "high_chol"
+    },
+    "stroke": {
+      "label": "Từng đột quỵ",
+      "from_clean_table": "stroke"
+    },
+    "prediabetes": {
+      "label": "Tiền tiểu đường (so với không)",
+      "from_clean_table": "CAST(diabetes = 1 AS INT)"
+    },
+    "diabetes_yes": {
+      "label": "Tiểu đường (so với không)",
+      "from_clean_table": "CAST(diabetes = 2 AS INT)"
+    },
+    "kidney_disease": {
+      "label": "Bệnh thận",
+      "from_clean_table": "kidney_disease"
+    },
+    "general_health": {
+      "label": "Sức khỏe tự đánh giá, mỗi mức kém hơn",
+      "from_clean_table": "general_health"
+    },
+    "phys_days_10": {
+      "label": "Ngày thể chất không khỏe, mỗi 10 ngày",
+      "from_clean_table": "phys_unhealthy_days / 10"
+    },
+    "ment_days_10": {
+      "label": "Ngày tinh thần không khỏe, mỗi 10 ngày",
+      "from_clean_table": "ment_unhealthy_days / 10"
+    },
+    "diff_walk": {
+      "label": "Khó đi lại",
+      "from_clean_table": "diff_walk"
+    }
+  },
+  "modifiable": [],
+  "intercept": -8.274656166764714,
+  "coefficients": {
+    "age_10": 0.5020908303451704,
+    "male": 0.7125684443383775,
+    "bmi_5": 0.002221584444789597,
+    "smoke_former": 0.32377656839588975,
+    "smoke_current": 0.42268640164690496,
+    "heavy_drinker": -0.27747546587334126,
+    "inactive": -0.039172224141812685,
+    "no_fruit_daily": -0.015014685205340769,
+    "no_veg_daily": -0.02926556715886296,
+    "high_bp": 0.5414646397104548,
+    "high_chol": 0.6280524657251316,
+    "stroke": 0.995118876678931,
+    "prediabetes": 0.08232220435177351,
+    "diabetes_yes": 0.30978491377875456,
+    "kidney_disease": 0.4608558991431096,
+    "general_health": 0.47646407019840487,
+    "phys_days_10": 0.022015851292243226,
+    "ment_days_10": 0.035393034801683154,
+    "diff_walk": 0.33471789994555634
+  },
+  "screening_threshold": 0.088,
+  "test_metrics": {
+    "roc_auc": 0.8533556951598416,
+    "pr_auc": 0.3596145090365471,
+    "prevalence": 0.08570685593661088,
+    "screening_recall": 0.8008209887560236,
+    "screening_precision": 0.23116950025759916
+  },
+  "limitations": [
+    "Dữ liệu cắt ngang: ước tính khả năng đang/đã mắc, không phải nguy cơ mắc trong tương lai",
+    "Hệ số phản ánh tương quan, không phải nhân quả",
+    "Huấn luyện trên dân số Mỹ; cần thận trọng khi áp dụng cho người Việt Nam"
+  ]
+}
