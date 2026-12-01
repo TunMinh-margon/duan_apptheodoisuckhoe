@@ -60,10 +60,11 @@ LIFESTYLE_NAMES = [f.name for f in LIFESTYLE_FEATURES]
 
 
 def prepare_model_data(
-    clean: DataFrame, features: list[ModelFeature] = MODEL_FEATURES, keep: tuple[str, ...] = ("survey_weight",)
+    clean: DataFrame, features: list[ModelFeature] | None = None, keep: tuple[str, ...] = ("survey_weight",)
 ) -> DataFrame:
-    """Tính đặc trưng từ bảng sạch; chỉ giữ người trả lời đủ mọi câu, vì người dùng app cũng phải trả lời đủ."""
-    features = [F.expr(f.sql).cast("double").alias(f.name) for f in features]
+    """Tính đặc trưng từ bảng sạch (mặc định: MODEL_FEATURES); chỉ giữ người trả lời đủ mọi câu,
+    vì người dùng app cũng phải trả lời đủ."""
+    features = [F.expr(f.sql).cast("double").alias(f.name) for f in features or MODEL_FEATURES]
     return clean.select(*features, F.col(TARGET).cast("double").alias("label"), *keep).dropna()
 
 

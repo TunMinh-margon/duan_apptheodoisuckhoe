@@ -1,16 +1,3 @@
-# Spark 4.2 cần JDK 17 hoặc 21
-pyspark==4.2.0
-pyarrow>=18
-# PySpark 4.2 cảnh báo chưa hỗ trợ đầy đủ pandas 3 (toPandas, pandas UDF)
-pandas>=2.2,<3
-numpy>=2.0
-matplotlib>=3.9
-seaborn>=0.13
-scikit-learn>=1.5
-ipykernel>=6.29
-pytest>=8
-# Chứng chỉ SSL cho script tải dữ liệu (Python cài từ python.org không dùng chứng chỉ của macOS)
-certifi
-
-# Package của dự án (src/heartrisk), cài ở chế độ editable
--e .
+# Danh sách thư viện nằm trong pyproject.toml; dòng dưới cài package heartrisk (chế độ editable)
+# cùng mọi thư viện của nó và nhóm "dev" (pytest, ipykernel).
+-e .[dev]

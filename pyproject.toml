@@ -7,6 +7,21 @@ name = "heartrisk"
 version = "0.1.0"
 description = "Phân tích lối sống và dự đoán nguy cơ bệnh tim mạch với Apache Spark"
 requires-python = ">=3.10"
+dependencies = [
+    "pyspark==4.2.0",      # cần JDK 17 trở lên
+    "pyarrow>=18",
+    "pandas>=2.2,<3",      # PySpark 4.2 cảnh báo chưa hỗ trợ đầy đủ pandas 3
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "scikit-learn>=1.5",
+    "certifi",             # chứng chỉ SSL cho script tải dữ liệu
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel>=6.29",
+    "pytest>=8",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
